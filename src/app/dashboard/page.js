@@ -177,14 +177,7 @@ export default function DashboardPage() {
             </>
           )}
 
-          {activeTab === "Tests" && (
-            <TestsView
-              onStartTest={(duration) => {
-                setCurrentLessonView("typing_cgn");
-                setActiveTab("Lessons");
-              }}
-            />
-          )}
+          {activeTab === "Tests" && <TestsView />}
 
           {activeTab === "Games" && (
             <GamesView
