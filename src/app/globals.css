@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1f7fc;
+  --foreground: #1e293b;
+  --typing-blue: #1a9cdf;
+  --typing-blue-dark: #1279ad;
+  --typing-blue-light: #2eb5f0;
+  --typing-yellow: #ffc83b;
+  --typing-yellow-hover: #e8ab1a;
+  --typing-gold: #f59e0b;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --typing-blue: #0284c7;
+  --typing-blue-dark: #0369a1;
+  --typing-blue-light: #38bdf8;
+  --card-bg: #1e293b;
+  --card-border: #334155;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="emerald"] {
+  --background: #ecfdf5;
+  --foreground: #064e3b;
+  --typing-blue: #059669;
+  --typing-blue-dark: #047857;
+  --typing-blue-light: #10b981;
+  --card-bg: #ffffff;
+  --card-border: #a7f3d0;
+}
+
+[data-theme="sunset"] {
+  --background: #fffefb;
+  --foreground: #451a03;
+  --typing-blue: #d97706;
+  --typing-blue-dark: #b45309;
+  --typing-blue-light: #f59e0b;
+  --card-bg: #ffffff;
+  --card-border: #fde68a;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Cloud Header Decoration */
+.sky-header-bg {
+  background: linear-gradient(180deg, #2eb5f0 0%, #1a9cdf 70%, #1788c0 100%);
+  position: relative;
+  overflow: visible;
+}
+
+.sky-header-bg::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background-image: radial-gradient(circle at 15px -5px, transparent 18px, var(--background) 19px);
+  background-size: 30px 20px;
+  opacity: 0.3;
+}
+
+/* Cloud animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-5px) translateX(8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Custom Scrollbar for sleek UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Key press effect */
+.key-press-active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }

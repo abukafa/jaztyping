@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Rounded App Icon Background -->
+  <rect width="512" height="512" rx="116" fill="url(#skyGrad)" />
+  
+  <!-- Outer glassmorphic border accent -->
+  <rect x="8" y="8" width="496" height="496" rx="110" fill="none" stroke="#ffffff" stroke-width="8" stroke-opacity="0.3" />
+
+  <!-- 3D Keyboard Key Card -->
+  <g filter="url(#shadow)">
+    <rect x="106" y="116" width="300" height="280" rx="44" fill="#1e293b" />
+    <rect x="106" y="106" width="300" height="280" rx="44" fill="#0f172a" />
+    <!-- Key top highlight -->
+    <rect x="114" y="114" width="284" height="254" rx="36" fill="url(#skyGrad)" fill-opacity="0.15" stroke="url(#goldGrad)" stroke-width="5" />
+  </g>
+
+  <!-- Stylized Glowing Letter J -->
+  <path d="M280 176 V304 C280 340 256 360 224 360 C192 360 174 340 174 320" fill="none" stroke="url(#goldGrad)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Letter J Dot -->
+  <circle cx="280" cy="140" r="22" fill="url(#goldGrad)" />
+  
+  <!-- Decorative speed lines -->
+  <line x1="334" y1="210" x2="368" y2="210" stroke="#ffffff" stroke-opacity="0.7" stroke-width="12" stroke-linecap="round" />
+  <line x1="334" y1="250" x2="354" y2="250" stroke="#ffffff" stroke-opacity="0.4" stroke-width="12" stroke-linecap="round" />
+</svg>
